@@ -1,0 +1,121 @@
+### ShopCart Backend API – REST Client
+### Install extension: REST Client (humao.rest-client)
+### Send request: click "Send Request" above the request line or use shortcut
+
+@baseUrl = http://localhost:3002
+
+### ----- Carousel -----
+
+### GET – List all carousel slides
+GET {{baseUrl}}/carousel/slides
+
+###
+
+### POST – Create slide
+POST {{baseUrl}}/carousel/slides
+Content-Type: application/json
+
+{
+  "src": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&q=80",
+  "alt": "Shopping deals",
+  "title": "Discover unbeatable deals",
+  "subtitle": "Shop smart, shop easy."
+}
+
+###
+
+### PATCH – Update slide (replace :id with actual UUID from GET/POST response)
+# @name patchSlide
+PATCH {{baseUrl}}/carousel/slides/REPLACE_WITH_SLIDE_ID
+Content-Type: application/json
+
+{
+  "title": "Updated title",
+  "subtitle": "Updated subtitle"
+}
+
+###
+
+### PUT – Full replace slide
+PUT {{baseUrl}}/carousel/slides/REPLACE_WITH_SLIDE_ID
+Content-Type: application/json
+
+{
+  "src": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80",
+  "alt": "Store experience",
+  "title": "Shop from anywhere",
+  "subtitle": "Fast delivery and easy returns."
+}
+
+###
+
+### DELETE – Remove slide
+DELETE {{baseUrl}}/carousel/slides/fa84d302-57db-4e5d-a6c6-8c00b5fd9454
+
+###
+
+### PUT – Reorder slides (use IDs from GET response in desired order)
+PUT {{baseUrl}}/carousel/slides/reorder
+Content-Type: application/json
+
+{
+  "orderedIds": ["uuid-1", "uuid-2", "uuid-3"]
+}
+
+### ----- Products -----
+
+### GET – List products (paginated; optional ?page=1&limit=10)
+GET {{baseUrl}}/products?page=1&limit=10
+
+###
+
+### GET – Single product (replace :id with UUID)
+GET {{baseUrl}}/products/REPLACE_WITH_PRODUCT_ID
+
+###
+
+### POST – Create product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "title": "Wireless Headphones",
+  "description": "Noise-cancelling over-ear headphones.",
+  "category": "Electronics",
+  "price": 129.99,
+  "thumbnail": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
+  "stock": 50,
+  "brand": "SoundMax"
+}
+
+###
+
+### PATCH – Update product (partial)
+PATCH {{baseUrl}}/products/REPLACE_WITH_PRODUCT_ID
+Content-Type: application/json
+
+{
+  "price": 99.99,
+  "stock": 45
+}
+
+###
+
+### PUT – Full replace product
+PUT {{baseUrl}}/products/REPLACE_WITH_PRODUCT_ID
+Content-Type: application/json
+
+{
+  "title": "Pro Wireless Headphones",
+  "description": "Updated description.",
+  "category": "Electronics",
+  "price": 149.99,
+  "thumbnail": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
+  "stock": 30,
+  "brand": "SoundMax"
+}
+
+###
+
+### DELETE – Remove product
+DELETE {{baseUrl}}/products/REPLACE_WITH_PRODUCT_ID
